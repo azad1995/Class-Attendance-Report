@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Class Attendance Report</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#eef2f7;
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+}
+
+select,input{
+width:100%;
+padding:8px;
+margin:6px 0 12px 0;
+}
+
+.course-box{
+border:1px solid #ccc;
+padding:15px;
+margin-bottom:20px;
+border-radius:8px;
+background:#fafafa;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin-right:10px;
+}
+
+.send-btn{
+background:green;
+color:white;
+}
+
+.clear-btn{
+background:red;
+color:white;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Class Attendance Report</h2>
+
+<p><strong>Semester:</strong> Spring 2026</p>
+
+<label>Date:</label>
+<input type="text" id="date" placeholder="February 20, 2026 (Friday)">
+
+<!-- COURSE 1 -->
+<div class="course-box">
+<h3>Course 1</h3>
+
+<label>Course:</label>
+<select id="c1_course">
+<option>Western Classics in Translation</option>
+<option>Victorian Prose and Poetry</option>
+</select>
+
+<label>Course Code:</label>
+<select id="c1_code">
+<option>3101</option>
+<option>3104</option>
+</select>
+
+<label>Instructor:</label>
+<select id="c1_instructor">
+<option>TI</option>
+<option>EH</option>
+</select>
+
+<input type="text" id="c1_classno" placeholder="Class No">
+<input type="text" id="c1_topic" placeholder="Class Topic">
+<input type="text" id="c1_time" placeholder="Time">
+
+<label>Students Attended:</label>
+<input type="number" id="c1_attended" oninput="calculateAbsent(1)">
+
+<label>Absentees (Auto):</label>
+<input type="number" id="c1_absent" readonly>
+</div>
+
+<!-- COURSE 2 -->
+<div class="course-box">
+<h3>Course 2</h3>
+
+<label>Course:</label>
+<select id="c2_course">
+<option>Literary Criticism</option>
+<option>American Literature (1600-1900)</option>
+</select>
+
+<label>Course Code:</label>
+<select id="c2_code">
+<option>3106</option>
+<option>3102</option>
+</select>
+
+<label>Instructor:</label>
+<select id="c2_instructor">
+<option>NA</option>
+<option>EM</option>
+</select>
+
+<input type="text" id="c2_classno" placeholder="Class No">
+<input type="text" id="c2_topic" placeholder="Class Topic">
+<input type="text" id="c2_time" placeholder="Time">
+
+<label>Students Attended:</label>
+<input type="number" id="c2_attended" oninput="calculateAbsent(2)">
+
+<label>Absentees (Auto):</label>
+<input type="number" id="c2_absent" readonly>
+</div>
+
+<!-- COURSE 3 -->
+<div class="course-box">
+<h3>Course 3</h3>
+
+<label>Course:</label>
+<select id="c3_course">
+<option>African and Caribbean Literature in English</option>
+<option>Introduction to Linguistics</option>
+</select>
+
+<label>Course Code:</label>
+<select id="c3_code">
+<option>3105</option>
+<option>3103</option>
+</select>
+
+<label>Instructor:</label>
+<select id="c3_instructor">
+<option>MF</option>
+<option>RI</option>
+</select>
+
+<input type="text" id="c3_classno" placeholder="Class No">
+<input type="text" id="c3_topic" placeholder="Class Topic">
+<input type="text" id="c3_time" placeholder="Time">
+
+<label>Students Attended:</label>
+<input type="number" id="c3_attended" oninput="calculateAbsent(3)">
+
+<label>Absentees (Auto):</label>
+<input type="number" id="c3_absent" readonly>
+</div>
+
+<p><strong>Hameeda Akther</strong><br>
+Contact: 01997925083<br>
+Batch: 64<br>
+Section: A<br>
+DELL, CU</p>
+
+<button class="send-btn" onclick="sendReport()">Send</button>
+<button class="clear-btn" id="clearBtn" onclick="clearForm()">Clear</button>
+
+</div>
+
+<script>
+
+const TOTAL_STUDENTS = 40;
+
+function calculateAbsent(courseNumber){
+let attended = document.getElementById(`c${courseNumber}_attended`).value;
+if(attended !== ""){
+document.getElementById(`c${courseNumber}_absent`).value = TOTAL_STUDENTS - attended;
+}
+}
+
+function sendReport(){
+
+let report = `Semester: Spring 2026
+Date: ${date.value}
+
+Class Attendance Report
+
+1. Course: ${c1_course.value}
+Course Code: ${c1_code.value}
+Class No.: ${c1_classno.value}
+Class Topic: ${c1_topic.value}
+Instructor: ${c1_instructor.value}
+Time: ${c1_time.value}
+Students Attended: ${c1_attended.value}/40
+Absentees: ${c1_absent.value}
+
+2. Course: ${c2_course.value}
+Course Code: ${c2_code.value}
+Class No.: ${c2_classno.value}
+Class Topic: ${c2_topic.value}
+Instructor: ${c2_instructor.value}
+Time: ${c2_time.value}
+Students Attended: ${c2_attended.value}/40
+Absentees: ${c2_absent.value}
+
+3. Course: ${c3_course.value}
+Course Code: ${c3_code.value}
+Class No.: ${c3_classno.value}
+Class Topic: ${c3_topic.value}
+Instructor: ${c3_instructor.value}
+Time: ${c3_time.value}
+Students Attended: ${c3_attended.value}/40
+Absentees: ${c3_absent.value}
+
+Hameeda Akther
+Contact: 01997925083
+Batch: 64
+Section: A
+DELL, CU`;
+
+let whatsappURL = "https://wa.me/?text=" + encodeURIComponent(report);
+window.open(whatsappURL, "_blank");
+
+document.getElementById("clearBtn").style.display = "inline-block";
+}
+
+function clearForm(){
+let inputs = document.querySelectorAll("input");
+inputs.forEach(input => input.value = "");
+document.getElementById("clearBtn").style.display = "none";
+}
+
+</script><footer style="margin-top:30px; text-align:center; font-size:14px; color:#666;">
+<hr>
+<p>© 2026 Class Attendance System</p>
+<p>Developed By <strong>Azzy Adi</strong></p>
+</footer>
+
+</body>
+</html>
